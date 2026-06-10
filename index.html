@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCADA 监控大屏</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ========== 上半：SCADA监控 ========== -->
+<section class="panel top-panel">
+  <h2 class="panel-title">SCADA监控</h2>
+  <div class="process-area" id="processFlow">
+    <svg id="svg" viewBox="0 0 1920 860" class="process-svg"></svg>
+  </div>
+</section>
+
+<!-- ========== 下半：实时报警 ========== -->
+<section class="panel bottom-panel">
+  <h2 class="panel-title">实时报警</h2>
+  <div class="alarm-summary">
+    <span class="alarm-badge critical" id="badgeCritical">紧急 0</span>
+    <span class="alarm-badge warning" id="badgeWarning">警告 0</span>
+    <span class="alarm-badge info" id="badgeInfo">提示 0</span>
+  </div>
+  <ul class="alarm-list" id="alarmList">
+    <li class="alarm-empty">暂无报警</li>
+  </ul>
+  <h3 class="sub-title" style="margin-top:16px">事件记录</h3>
+  <ul class="event-list" id="eventLog">
+    <li class="event-item"><span class="event-time">--:--:--</span> 系统启动</li>
+  </ul>
+</section>
+
+<!-- <script src="js/data.js"></script> -->
+<script src="js/svgflow.js"></script>
+<!-- <script src="js/main.js"></script> -->
+</body>
+</html>

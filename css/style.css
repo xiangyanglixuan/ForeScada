@@ -1,0 +1,251 @@
+/* ==========================================
+   SCADA 监控大屏 - 样式表
+   ========================================== */
+
+:root {
+  --bg-primary: #0a0f1a;
+  --bg-panel: #111827;
+  --bg-card: #162031;
+  --border: #1e3a5f;
+  --text-primary: #e0e6ed;
+  --text-secondary: #8899aa;
+  --accent: #00d4aa;
+  --accent-glow: #00d4aa66;
+  --green: #22c55e;
+  --green-glow: #22c55e44;
+  --red: #ef4444;
+  --red-glow: #ef444444;
+  --yellow: #eab308;
+  --yellow-glow: #eab30844;
+  --orange: #f97316;
+  --blue: #3b82f6;
+  --blue-glow: #3b82f644;
+  --cyan: #06b6d4;
+  --font-mono: 'Consolas', 'Courier New', monospace;
+  --font-ui: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+}
+
+/* ========== 面板通用 ========== */
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+.top-panel    { flex: 3; }
+.bottom-panel { flex: 1; }
+.panel-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 2px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+.sub-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+/* ========== 传送带流程图 ========== */
+.process-area {
+  flex: 1;
+  position: relative;
+  background: var(--bg-card);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.process-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* 主输送线 */
+.line {
+  fill: none;
+  stroke: #4a6a8a;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* 供包台支线 */
+.gbt {
+  fill: none;
+  stroke: #5a7a9a;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* NG 输送线 */
+.ng {
+  fill: none;
+  stroke: #c07830;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* NG-GBT 连接 */
+.nggbt {
+  fill: none;
+  stroke: #c07830;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* 电机 */
+.motor {
+  fill: none;
+  stroke: var(--yellow);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+/* 防撞电机 */
+.collisionmotor {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+/* 摆轮 */
+.blun {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+/* 合流支线 */
+.zhix {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+/* 急停 */
+.emg {
+  fill: var(--red);
+  stroke: var(--red);
+  stroke-width: 8;
+}
+/* 相机 */
+.scan {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+/* 安全门 */
+.safetydoor {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+/* 标签 */
+.aconveyorline-label {
+  fill: var(--text-secondary);
+  font-size: 7px;
+  font-family: var(--font-mono);
+}
+.collisionmotor-label {
+  fill: var(--text-secondary);
+  font-size: 7px;
+  font-family: var(--font-mono);
+}
+
+/* ========== 报警区域 ========== */
+.alarm-summary {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+.alarm-badge {
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.alarm-badge.critical { background: #3a1a1a; color: var(--red);    border: 1px solid var(--red);    }
+.alarm-badge.warning  { background: #3a2a0a; color: var(--yellow); border: 1px solid var(--yellow); }
+.alarm-badge.info     { background: #0a2a3a; color: var(--cyan);   border: 1px solid var(--cyan);   }
+
+.alarm-list {
+  flex: 1;
+  list-style: none;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.alarm-list li {
+  padding: 6px 10px;
+  margin-bottom: 4px;
+  border-radius: 4px;
+  border-left: 3px solid transparent;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.alarm-list li.critical { border-left-color: var(--red);    background: #3a1a1a33; }
+.alarm-list li.warning  { border-left-color: var(--yellow); background: #3a2a0a33; }
+.alarm-list li.info     { border-left-color: var(--cyan);   background: #0a2a3a33; }
+.alarm-empty {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: 20px 0 !important;
+  border-left: none !important;
+  background: none !important;
+}
+.alarm-time { color: var(--text-secondary); white-space: nowrap; }
+
+.event-list {
+  list-style: none;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  max-height: 120px;
+}
+.event-item {
+  padding: 3px 0;
+  color: var(--text-secondary);
+  border-bottom: 1px solid #1e3a5f33;
+}
+.event-time { color: var(--accent); margin-right: 8px; }
+
+/* ========== 动画 ========== */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+@keyframes flowDash {
+  to { stroke-dashoffset: -16; }
+}
+
+/* ========== 滚动条 ========== */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-panel); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
